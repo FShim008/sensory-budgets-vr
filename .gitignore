@@ -1,0 +1,84 @@
+# =============================================================================
+# Godot 4 — engine-generated caches and exports
+# =============================================================================
+xr-class-project/.godot/
+xr-class-project/android/
+
+# Compiled exports — re-buildable from source, don't bloat the repo
+*.exe
+*.console.exe
+*.pck
+*.app
+*.x86_64
+*.x86_32
+
+# Godot UID files only matter inside an open project; safe to commit but
+# noisy if you reorganize. Uncomment to ignore:
+# *.uid
+
+# =============================================================================
+# Python — analysis tooling
+# =============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# =============================================================================
+# R — analysis pipeline
+# =============================================================================
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+
+# =============================================================================
+# Copyright-protected reference papers — DO NOT commit
+# =============================================================================
+# The Papers/ folder contains PDFs from IEEE and ACM proceedings used as
+# reference. They are under publisher copyright and cannot be redistributed
+# in a public repo. Cite them in the paper; do not commit the PDFs.
+Papers/
+
+# =============================================================================
+# Study data — DO NOT commit raw participant data to a public repo
+# =============================================================================
+# Participant logs (events.jsonl, trial_summary.csv) belong in OSF / private
+# storage, NOT in the GitHub repo, even after anonymization. Researchers
+# clone the code, run the study locally, and submit anonymized data
+# separately to the OSF artifact at paper acceptance.
+participants/
+user_logs/
+**/dce_responses/
+**/logs/Pxx_*/
+**/logs/P0[0-9]*/
+**/logs/P[1-9][0-9]*/
+trial_metrics.csv
+bridge_data.csv
+
+# =============================================================================
+# Operating system
+# =============================================================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =============================================================================
+# IDE
+# =============================================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# =============================================================================
+# Editor backups
+# =============================================================================
+*~
+*.bak
+*.orig

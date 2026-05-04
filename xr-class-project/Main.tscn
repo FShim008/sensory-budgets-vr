@@ -1,0 +1,55 @@
+[gd_scene load_steps=11 format=3 uid="uid://dxpb14lbhea5c"]
+
+[ext_resource type="PackedScene" uid="uid://bpdj5njb8nhot" path="res://addons/godot-xr-tools/hands/scenes/highpoly/left_fullglove_hand.tscn" id="1_cm0pq"]
+[ext_resource type="PackedScene" uid="uid://d1tl07geqm5xq" path="res://addons/godot-xr-tools/hands/scenes/highpoly/right_fullglove_hand.tscn" id="2_fos0i"]
+[ext_resource type="PackedScene" uid="uid://bl2nuu3qhlb5k" path="res://addons/godot-xr-tools/functions/movement_direct.tscn" id="2_lgr22"]
+[ext_resource type="Script" uid="uid://bl6q80clobwb0" path="res://game_manager.gd" id="2_uu6xs"]
+[ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="3_trn2v"]
+[ext_resource type="PackedScene" uid="uid://b6bk2pj8vbj28" path="res://addons/godot-xr-tools/functions/movement_turn.tscn" id="4_trn2v"]
+[ext_resource type="PackedScene" uid="uid://diyu06cw06syv" path="res://addons/godot-xr-tools/player/player_body.tscn" id="5_03owx"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lgr22"]
+
+[sub_resource type="Sky" id="Sky_trn2v"]
+sky_material = SubResource("ProceduralSkyMaterial_lgr22")
+
+[sub_resource type="Environment" id="Environment_03owx"]
+background_mode = 2
+sky = SubResource("Sky_trn2v")
+
+[node name="Node3D" type="Node3D"]
+
+[node name="XROrigin3D" type="XROrigin3D" parent="."]
+
+[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D"]
+
+[node name="LeftHand" type="XRController3D" parent="XROrigin3D"]
+tracker = &"left_hand"
+show_when_tracked = true
+
+[node name="LeftPhysicsHand" parent="XROrigin3D/LeftHand" instance=ExtResource("1_cm0pq")]
+
+[node name="MovementDirect" parent="XROrigin3D/LeftHand" instance=ExtResource("2_lgr22")]
+
+[node name="FunctionPickup" parent="XROrigin3D/LeftHand" instance=ExtResource("3_trn2v")]
+
+[node name="RightHand" type="XRController3D" parent="XROrigin3D"]
+tracker = &"right_hand"
+show_when_tracked = true
+
+[node name="RightPhysicsHand" parent="XROrigin3D/RightHand" instance=ExtResource("2_fos0i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09786563, 0, 0)
+
+[node name="MovementTurn" parent="XROrigin3D/RightHand" instance=ExtResource("4_trn2v")]
+
+[node name="FunctionPickup" parent="XROrigin3D/RightHand" instance=ExtResource("3_trn2v")]
+
+[node name="PlayerBody" parent="XROrigin3D" instance=ExtResource("5_03owx")]
+
+[node name="GameManager" type="Node3D" parent="."]
+script = ExtResource("2_uu6xs")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_03owx")

@@ -1,0 +1,116 @@
+[gd_scene load_steps=2 format=3 uid="uid://dce_survey_root"]
+
+[ext_resource type="Script" path="res://dce/dce_survey.gd" id="1_script"]
+
+[node name="DCESurvey" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Margin" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 24
+
+[node name="V" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Margin/V"]
+layout_mode = 2
+text = "Priority Judgment Survey"
+horizontal_alignment = 1
+
+[node name="Header" type="HBoxContainer" parent="Margin/V"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Margin/V/Header"]
+layout_mode = 2
+text = "Participant ID:"
+
+[node name="ParticipantID" type="LineEdit" parent="Margin/V/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "e.g. DCE_P01"
+
+[node name="StartBtn" type="Button" parent="Margin/V/Header"]
+layout_mode = 2
+text = "Start"
+
+[node name="Stack" type="VBoxContainer" parent="Margin/V"]
+layout_mode = 2
+
+[node name="TaskLabel" type="Label" parent="Margin/V"]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="Margin/V"]
+layout_mode = 2
+text = "Which object should the system alert you about FIRST?"
+horizontal_alignment = 1
+
+[node name="PairBox" type="HBoxContainer" parent="Margin/V"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 32
+
+[node name="OptionA" type="PanelContainer" parent="Margin/V/PairBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="V" type="VBoxContainer" parent="Margin/V/PairBox/OptionA"]
+layout_mode = 2
+
+[node name="Heading" type="Label" parent="Margin/V/PairBox/OptionA/V"]
+layout_mode = 2
+text = "Object A"
+horizontal_alignment = 1
+
+[node name="Lines" type="VBoxContainer" parent="Margin/V/PairBox/OptionA/V"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PickBtn" type="Button" parent="Margin/V/PairBox/OptionA/V"]
+layout_mode = 2
+text = "Pick A"
+
+[node name="OptionB" type="PanelContainer" parent="Margin/V/PairBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="V" type="VBoxContainer" parent="Margin/V/PairBox/OptionB"]
+layout_mode = 2
+
+[node name="Heading" type="Label" parent="Margin/V/PairBox/OptionB/V"]
+layout_mode = 2
+text = "Object B"
+horizontal_alignment = 1
+
+[node name="Lines" type="VBoxContainer" parent="Margin/V/PairBox/OptionB/V"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PickBtn" type="Button" parent="Margin/V/PairBox/OptionB/V"]
+layout_mode = 2
+text = "Pick B"
+
+[node name="DonePanel" type="VBoxContainer" parent="Margin/V"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="Margin/V/DonePanel"]
+layout_mode = 2
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 3

@@ -1,0 +1,17 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cjeev7o3sdnh3"
+
+[deps]
+
+files=["res://dce/dce_design.Option.translation", "res://dce/dce_design.Semantic.translation", "res://dce/dce_design.Distance.translation", "res://dce/dce_design.Visibility.translation", "res://dce/dce_design.Unattended.translation"]
+
+source_file="res://dce/dce_design.csv"
+dest_files=["res://dce/dce_design.Option.translation", "res://dce/dce_design.Semantic.translation", "res://dce/dce_design.Distance.translation", "res://dce/dce_design.Visibility.translation", "res://dce/dce_design.Unattended.translation"]
+
+[params]
+
+compress=true
+delimiter=0
